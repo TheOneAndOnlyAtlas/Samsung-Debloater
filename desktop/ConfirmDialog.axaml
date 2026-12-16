@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UniversalSamsungDebloater.ConfirmDialog"
+        Width="570" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Confirm operation">
+  <Border Classes="card" Margin="12" Padding="21">
+    <StackPanel Spacing="14">
+      <TextBlock x:Name="TitleText" FontSize="23" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock x:Name="MessageText" Classes="muted" FontSize="13" TextWrapping="Wrap" LineHeight="20" />
+      <Border x:Name="PhrasePanel" Background="{StaticResource WarningSubtleBrush}" BorderBrush="{StaticResource WarningBorderBrush}" BorderThickness="1" CornerRadius="9" Padding="12" IsVisible="False">
+        <StackPanel Spacing="8">
+          <TextBlock x:Name="PhrasePrompt" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" />
+          <TextBox x:Name="PhraseBox" TextChanged="PhraseBox_TextChanged" AutomationProperties.Name="Confirmation phrase" />
+        </StackPanel>
+      </Border>
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="9" Margin="0,5,0,0">
+        <Button Grid.Column="1" Classes="secondary" Content="Cancel" Click="Cancel_Click" IsCancel="True" />
+        <Button x:Name="ContinueButton" Grid.Column="2" Classes="primary" Content="Continue" Click="Continue_Click" />
+      </Grid>
+    </StackPanel>
+  </Border>
+</Window>
