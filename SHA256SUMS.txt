@@ -1,0 +1,7 @@
+459131b01b22bb2797aeb92e586eba7742cfec7bb75b59e3ef2fcc002d66a14d  Universal-Samsung-Debloater-Linux-ARM64-v2.0.zip
+716652d933bfe8efd4bac81b54b78abe09fcc8bd91207b779944e03ef3454eed  Universal-Samsung-Debloater-Linux-x64-v2.0.zip
+62412c517f6a19c2f488b9223880898c2d2ba45a1b923d08bd2a2dae64aea7f7  Universal-Samsung-Debloater-macOS-Apple-Silicon-v2.0.zip
+cf516039a62560ab055e4b62979b16042f6e1d25b98f25e7a7c3bf58d790daf0  Universal-Samsung-Debloater-macOS-Intel-v2.0.zip
+c6363872e56b6a8fdf8c93ac1bdd42856167bfd949c53381f36070183f955c06  Universal-Samsung-Debloater-Source-v2.0.zip
+0aa933a0de6c6c3ef9fb6e0939dfdea4914c2769f4e5c79ecf3a141e409d602c  Universal-Samsung-Debloater-Windows-ARM64-v2.0.zip
+d8e01ca1fbae94d79eb65270d82be05a9c11813b4732b987cd01bae1220a6dcd  Universal-Samsung-Debloater-Windows-x64-v2.0.zip
