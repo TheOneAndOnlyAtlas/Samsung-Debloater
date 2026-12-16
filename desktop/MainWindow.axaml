@@ -1,0 +1,249 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:UniversalSamsungDebloater.ViewModels"
+        xmlns:conv="using:UniversalSamsungDebloater.Converters"
+        x:Class="UniversalSamsungDebloater.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Universal Samsung Debloater - By: Atlas (dxpectra)"
+        Width="1380" Height="860"
+        MinWidth="1060" MinHeight="690"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <conv:RiskBrushConverter x:Key="RiskBrush" />
+    <conv:RiskSurfaceConverter x:Key="RiskSurface" />
+    <conv:StatusBrushConverter x:Key="StatusBrush" />
+  </Window.Resources>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="24,15">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+        <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource AccentBrush}" VerticalAlignment="Center">
+          <Border Width="16" Height="24" BorderBrush="White" BorderThickness="1.6" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse Width="3" Height="3" Fill="White" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,3" />
+          </Border>
+        </Border>
+        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Universal Samsung Debloater" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Border Background="{StaticResource AccentSubtleBrush}" CornerRadius="6" Padding="7,3" VerticalAlignment="Center">
+              <TextBlock Text="{Binding ReleaseLabel}" Foreground="{StaticResource AccentBrush}" FontSize="12" FontWeight="SemiBold" />
+            </Border>
+          </StackPanel>
+          <TextBlock Classes="muted" Text="By: Atlas (dxpectra)" FontSize="12" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+          <Border Background="{StaticResource InsetBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="16" Padding="10,6">
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <Ellipse Width="7" Height="7" Fill="{Binding ConnectionKind, Converter={StaticResource StatusBrush}}" VerticalAlignment="Center" />
+              <TextBlock Classes="label" Text="{Binding ConnectionLabel}" />
+            </StackPanel>
+          </Border>
+          <Button Classes="quiet" Content="Logs" Click="OpenLogs_Click" ToolTip.Tip="Open the operation logs folder" />
+          <Button Classes="quiet" Content="Help" Click="Help_Click" ToolTip.Tip="Open the folder containing the user guide" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="290,*" ColumnSpacing="18" Margin="20,18">
+      <StackPanel x:Name="SetupSidebar" Spacing="12" VerticalAlignment="Top">
+        <Border Classes="card" IsEnabled="{Binding IsNotBusy}">
+          <StackPanel Spacing="9">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="sectionTitle" Text="Device setup" VerticalAlignment="Center" />
+              <Button x:Name="AdbSettingsButton" Grid.Column="1" Classes="quiet" Content="ADB settings" Padding="7,4" ToolTip.Tip="Choose the adb executable">
+                <Button.Flyout>
+                  <Flyout Placement="BottomEdgeAlignedLeft">
+                    <StackPanel Width="330" Spacing="8">
+                      <TextBlock Classes="sectionTitle" Text="ADB settings" />
+                      <TextBlock Classes="muted" Text="Choose adb from Android Platform-Tools." TextWrapping="Wrap" />
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBox Text="{Binding AdbPath, Mode=TwoWay}" PlaceholderText="Path to adb" AutomationProperties.Name="ADB executable path" />
+                        <Button Grid.Column="1" Classes="secondary" Content="Browse…" Click="BrowseAdb_Click" />
+                      </Grid>
+                    </StackPanel>
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
+            </Grid>
+            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                      HorizontalAlignment="Stretch" PlaceholderText="Choose a Galaxy device" AutomationProperties.Name="Galaxy device" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="7">
+              <Button Classes="secondary" Content="Refresh devices" Command="{Binding RefreshDevicesCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+              <Button Grid.Column="1" Classes="primary" Content="Scan device" Command="{Binding ScanDeviceCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            </Grid>
+            <TextBlock Classes="muted" Text="{Binding DeviceSummary}" FontSize="12" TextWrapping="Wrap" MaxLines="3"
+                       TextTrimming="WordEllipsis" ToolTip.Tip="{Binding DeviceSummary}" />
+          </StackPanel>
+        </Border>
+
+          <Border Classes="card tinted">
+            <StackPanel Spacing="9">
+              <TextBlock Classes="sectionTitle" Text="Debloat profile" />
+              <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                        HorizontalAlignment="Stretch" IsEnabled="{Binding IsNotBusy}" AutomationProperties.Name="Debloat profile" />
+              <TextBlock Classes="muted" Text="{Binding ProfileDescription}" TextWrapping="Wrap" FontSize="12" MaxLines="4"
+                         TextTrimming="WordEllipsis" ToolTip.Tip="{Binding ProfileDescription}" />
+              <Button Classes="primary" Content="Load profile" Command="{Binding LoadProfileCommand}"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                      ToolTip.Tip="Select matches for review before applying changes" />
+              <TextBlock Classes="label" Text="Scan your Galaxy to unlock profiles." IsVisible="{Binding NeedsDeviceScan}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+      </StackPanel>
+
+      <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="12">
+        <Border Classes="card" Padding="0" ClipToBounds="True">
+          <Grid RowDefinitions="Auto,Auto,Auto,*">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="17,15,17,10">
+              <TextBlock Text="Package library" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                <Border Background="{StaticResource InsetBrush}" CornerRadius="7" Padding="8,4">
+                  <TextBlock Classes="label" Text="{Binding CatalogCount, StringFormat='{}{0:N0} in catalog'}" />
+                </Border>
+                <Border Background="{StaticResource AccentSubtleBrush}" CornerRadius="7" Padding="8,4" IsVisible="{Binding !NeedsDeviceScan}">
+                  <TextBlock Classes="label" Foreground="{StaticResource AccentBrush}" Text="{Binding MatchedCount, StringFormat='{}{0:N0} on device'}" />
+                </Border>
+              </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,135,135,Auto" ColumnSpacing="8" Margin="17,0,17,7">
+              <TextBox Text="{Binding SearchText, Mode=TwoWay}" PlaceholderText="Search apps and package IDs" AutomationProperties.Name="Search packages">
+                <TextBox.InnerLeftContent>
+                  <Path Width="13" Height="13" Margin="10,0,4,0" Stretch="Uniform" Stroke="{StaticResource MutedTextBrush}" StrokeThickness="1.5"
+                        Data="M 10,3 A 6,6 0 1 0 10,15 A 6,6 0 0 0 10,3 M 14.5,14.5 L 19,19" />
+                </TextBox.InnerLeftContent>
+              </TextBox>
+              <ComboBox Grid.Column="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                        HorizontalAlignment="Stretch" AutomationProperties.Name="Filter by category" />
+              <ComboBox Grid.Column="2" ItemsSource="{Binding States}" SelectedItem="{Binding SelectedState, Mode=TwoWay}"
+                        HorizontalAlignment="Stretch" AutomationProperties.Name="Filter by package state" />
+              <CheckBox Grid.Column="3" IsChecked="{Binding ShowAbsent, Mode=TwoWay}" Content="Show absent" VerticalAlignment="Center" />
+            </Grid>
+
+            <Border Grid.Row="2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0,13,5">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="2">
+                <TextBlock Classes="muted" Text="{Binding VisibleCount, StringFormat='{}{0:N0} shown'}" FontSize="12" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="quiet" Content="Select visible clutter" Command="{Binding SelectVisibleCommand}"
+                        ToolTip.Tip="Select eligible optional apps visible in the list" />
+                <Button Grid.Column="2" Classes="quiet" Content="Clear selection" Command="{Binding ClearSelectionCommand}" />
+              </Grid>
+            </Border>
+
+            <Grid Grid.Row="3">
+              <DataGrid ItemsSource="{Binding VisiblePackages}" SelectedItem="{Binding SelectedPackage, Mode=TwoWay}"
+                        AutoGenerateColumns="False" IsReadOnly="False" CanUserReorderColumns="True" CanUserResizeColumns="True"
+                        CanUserSortColumns="True" HeadersVisibility="Column" SelectionMode="Single" RowHeight="46"
+                        ColumnHeaderHeight="34" IsEnabled="{Binding IsNotBusy}" AutomationProperties.Name="Package library">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="✓" Width="44" IsReadOnly="True" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding CanSelect}"
+                                  HorizontalAlignment="Center" AutomationProperties.Name="{Binding Name}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="App / package" Width="*" MinWidth="229" SortMemberPath="Name" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel Spacing="2" Margin="11,0,8,0" VerticalAlignment="Center" ToolTip.Tip="{Binding Package}">
+                          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                          <TextBlock Classes="muted" Text="{Binding Package}" TextTrimming="CharacterEllipsis" FontFamily="monospace" FontSize="11" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="Category" Width="146" SortMemberPath="Category" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBlock Classes="muted" Text="{Binding Category}" ToolTip.Tip="{Binding Category}"
+                                   TextTrimming="CharacterEllipsis" Margin="11,0,7,0" VerticalAlignment="Center" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="Risk" Width="109" SortMemberPath="RiskRank" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Border CornerRadius="6" Padding="7,3" Margin="9,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                Background="{Binding RiskLabel, Converter={StaticResource RiskSurface}}">
+                          <TextBlock Text="{Binding RiskLabel}" Foreground="{Binding RiskLabel, Converter={StaticResource RiskBrush}}" FontSize="12" FontWeight="SemiBold" />
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Device state" Binding="{Binding State}" IsReadOnly="True" Width="166" />
+                </DataGrid.Columns>
+              </DataGrid>
+              <StackPanel IsVisible="{Binding IsPackageListEmpty}" IsHitTestVisible="False" HorizontalAlignment="Center"
+                          VerticalAlignment="Center" Margin="12,32,12,12" Spacing="5">
+                <TextBlock Text="No matching packages" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Classes="muted" Text="Try another search or change the filters." HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <Border x:Name="DetailsPanel" Grid.Row="1" Classes="card" Padding="12,0,12,9" Height="148">
+          <TabControl>
+            <TabItem>
+              <TabItem.Header>
+                <TextBlock Text="Package details" FontSize="14" FontWeight="SemiBold" />
+              </TabItem.Header>
+              <Grid Margin="5,7,5,0">
+                <StackPanel IsVisible="{Binding !HasSelectedPackage}" Spacing="4">
+                  <TextBlock Text="Select a package to inspect it" FontWeight="SemiBold" />
+                  <TextBlock Classes="muted" Text="Review what it does and why it may be protected." TextWrapping="Wrap" />
+                </StackPanel>
+                <ScrollViewer IsVisible="{Binding HasSelectedPackage}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding SelectedPackage.Name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted" Text="{Binding SelectedPackage.Package}" FontSize="12" FontFamily="monospace" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedPackage.ProtectionNote}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedPackage.Description}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted" Text="{Binding SelectedPackage.TagsText, StringFormat='Tags: {0}'}" FontSize="11" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted" Text="{Binding SelectedPackage.SourcesText, StringFormat='Sources: {0}'}" FontSize="11" TextWrapping="Wrap" />
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+            </TabItem>
+            <TabItem>
+              <TabItem.Header>
+                <TextBlock Text="Activity" FontSize="14" FontWeight="SemiBold" />
+              </TabItem.Header>
+              <TextBox Margin="0,6,0,0" Text="{Binding ActivityText}" IsReadOnly="True" AcceptsReturn="True"
+                       TextWrapping="Wrap" FontFamily="monospace" FontSize="11" Padding="8,5"
+                       Background="{StaticResource InsetBrush}" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                       AutomationProperties.Name="Operation activity log" />
+            </TabItem>
+          </TabControl>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Row="2" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="22,11">
+      <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="7">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+          <TextBlock Text="{Binding SelectedCount, StringFormat='{}{0:N0} selected'}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Classes="quiet" Content="Export…" Click="Export_Click" IsEnabled="{Binding CanExportSelection}" />
+          <Button Grid.Column="2" Classes="secondary" Content="Undo last" Command="{Binding UndoCommand}" />
+          <Button Grid.Column="3" Classes="secondary" Content="Restore selected" Command="{Binding RestoreSelectionCommand}" />
+          <ComboBox Grid.Column="4" ItemsSource="{Binding Actions}" SelectedItem="{Binding SelectedAction, Mode=TwoWay}"
+                    MinWidth="183" IsEnabled="{Binding IsNotBusy}" AutomationProperties.Name="Apply method" ToolTip.Tip="{Binding ActionHint}" />
+          <Button Grid.Column="5" Classes="primary" Content="Apply selection" Command="{Binding ApplySelectionCommand}" Padding="19,7" />
+        </Grid>
+        <Border Grid.Row="1" Background="{StaticResource WarningSubtleBrush}" BorderBrush="{StaticResource WarningBorderBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="9,2" IsVisible="{Binding HasHighRiskSelection}">
+          <CheckBox IsChecked="{Binding RiskAcknowledged, Mode=TwoWay}" Content="I reviewed the high-risk apps and accept their feature impact."
+                    Foreground="{StaticResource WarningBrush}" />
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="14">
+          <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusKind, Converter={StaticResource StatusBrush}}"
+                     FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" />
+          <ProgressBar Grid.Column="1" Width="156" Height="5" Minimum="0" Maximum="{Binding ProgressMaximum}" Value="{Binding ProgressValue}"
+                       IsIndeterminate="{Binding IsIndeterminate}" IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
