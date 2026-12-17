@@ -6,7 +6,13 @@ Manage preinstalled apps on your Samsung Galaxy from a desktop app for Windows, 
 
 **ADB comes bundled with every desktop download.** Extract the full ZIP and launch the app. There’s no separate Platform-Tools download or PATH setup.
 
-[Download Universal Samsung Debloater](https://github.com/TheOneAndOnlyAtlas/Samsung-Debloater/releases)
+[Download Universal Samsung Debloater](https://github.com/TheOneAndOnlyAtlas/Samsung-Debloater/releases) · [Watch the video walkthrough](https://www.youtube.com/watch?v=ZkSdiOaD8xQ)
+
+## Video walkthrough
+
+[![How to Permanently Remove Bloatware on Any Samsung Phone](https://img.youtube.com/vi/ZkSdiOaD8xQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZkSdiOaD8xQ)
+
+Watch the full step-by-step guide on YouTube: [How to Permanently Remove Bloatware on Any Samsung Phone](https://www.youtube.com/watch?v=ZkSdiOaD8xQ)
 
 ## Choose your download
 
