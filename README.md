@@ -8,8 +8,6 @@ Manage preinstalled apps on your Samsung Galaxy from a desktop app for Windows, 
 
 [Download Universal Samsung Debloater](https://github.com/TheOneAndOnlyAtlas/Samsung-Debloater/releases)
 
-![Universal Samsung Debloater v2.0 showing a sample Galaxy scan and package list](Desktop-preview-v2.0.png)
-
 ## Choose your download
 
 In the release’s **Assets** section, pick the ZIP that matches your computer and extract the entire archive.
